@@ -1,0 +1,57 @@
+#include<stdio.h>
+
+int count_del_fun(int *,int *);
+
+int main()
+{
+    int ele,j;
+
+    printf("enter the number of ele\n");
+    scanf(" %d", &ele);
+
+    int a[ele],i;
+
+    printf("enter the elements\n");
+    for(i=0;i<ele;i++)
+        scanf(" %d", &a[i]);
+
+    printf("-ve number count =%d\n", count_del_fun(a,&ele));
+
+    printf("after deletion -ve of array elements\n");
+    printf("int a[]= {");
+
+    for(j=0;j<ele;j++)
+    {
+        printf("%d",a[j]);
+
+        if(j < ele - 1)
+            printf(",");
+    }
+
+    printf("};\n");
+
+    return 0;
+}
+
+int count_del_fun(int *a,int *ele)
+{
+    int i,j,c=0,s;
+
+    for(i=0;i<*ele;i++)
+    {
+        s=a[i];
+
+        if(s<0)
+        {
+            c++;
+
+            for(j=i;j<*ele-1;j++)
+                a[j]=a[j+1];
+
+            (*ele)--;
+            i--;
+        }
+    }
+
+    return c;
+}
